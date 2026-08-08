@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>DCAS — Full Project Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--accent:#e85d26;--bg:#fafaf8;--surface:#fff;--border:#e5e2dc;--text:#1a1917;--muted:#6b6762;--code-bg:#f4f3f0;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;}
+  .report-wrap{max-width:900px;margin:0 auto;padding:60px 40px;}
+
+  /* Cover */
+  .cover{text-align:center;padding:80px 0 60px;border-bottom:2px solid var(--border);margin-bottom:60px;}
+  .cover-badge{display:inline-block;background:var(--accent);color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:999px;margin-bottom:20px;}
+  .cover h1{font-family:'Syne',sans-serif;font-size:2.8rem;font-weight:800;line-height:1.15;margin-bottom:16px;}
+  .cover-sub{font-size:1.05rem;color:var(--muted);margin-bottom:32px;max-width:560px;margin-left:auto;margin-right:auto;}
+  .cover-meta{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;font-size:.88rem;color:var(--muted);}
+  .cover-meta strong{color:var(--text);}
+
+  /* Section headings */
+  h2{font-family:'Syne',sans-serif;font-size:1.55rem;font-weight:700;margin:50px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--border);}
+  h2::before{content:attr(data-n);display:inline-block;background:var(--accent);color:#fff;font-size:.75rem;padding:2px 8px;border-radius:5px;margin-right:12px;vertical-align:middle;}
+  h3{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin:28px 0 10px;color:var(--accent);}
+  h4{font-weight:700;margin:18px 0 8px;font-size:.95rem;}
+  p{margin-bottom:14px;font-size:.95rem;}
+  ul,ol{margin:0 0 14px 22px;font-size:.95rem;}
+  li{margin-bottom:6px;}
+
+  /* Code blocks */
+  pre{background:var(--code-bg);border:1px solid var(--border);border-radius:10px;padding:18px 20px;overflow-x:auto;margin:16px 0;}
+  code{font-family:'DM Mono',monospace;font-size:.82rem;color:#c2410c;}
+  pre code{color:var(--text);font-size:.82rem;}
+
+  /* Tables */
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.88rem;}
+  th{background:var(--code-bg);padding:10px 14px;text-align:left;font-weight:600;border:1px solid var(--border);}
+  td{padding:9px 14px;border:1px solid var(--border);}
+  tr:nth-child(even) td{background:var(--code-bg);}
+
+  /* Info boxes */
+  .box{border-radius:10px;padding:16px 20px;margin:16px 0;font-size:.9rem;}
+  .box-info   {background:#dbeafe;border-left:4px solid #3b82f6;color:#1e40af;}
+  .box-warn   {background:#fef9c3;border-left:4px solid #eab308;color:#854d0e;}
+  .box-success{background:#dcfce7;border-left:4px solid #22c55e;color:#166534;}
+  .box-accent {background:#fde8de;border-left:4px solid var(--accent);color:#9a3412;}
+
+  /* Architecture diagram */
+  .arch-diagram{background:var(--code-bg);border:1px solid var(--border);border-radius:12px;padding:28px;font-family:'DM Mono',monospace;font-size:.78rem;line-height:1.8;overflow-x:auto;margin:16px 0;}
+
+  /* Flow steps */
+  .flow-steps{display:flex;flex-direction:column;gap:0;}
+  .flow-step{display:flex;gap:16px;padding:12px 0;}
+  .flow-step+.flow-step{border-top:1px dashed var(--border);}
+  .flow-num{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:.78rem;display:grid;place-items:center;flex-shrink:0;margin-top:2px;}
+  .flow-content h4{margin:0 0 4px;font-size:.92rem;}
+  .flow-content p{margin:0;font-size:.85rem;color:var(--muted);}
+
+  /* Metric table highlight */
+  .best{background:#dcfce7 !important;font-weight:700;}
+
+  /* UML box */
+  .uml-box{border:2px solid var(--border);border-radius:10px;padding:20px;margin:16px 0;font-size:.85rem;}
+  .uml-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:12px;color:var(--accent);}
+
+  /* TOC */
+  .toc{background:var(--code-bg);border:1px solid var(--border);border-radius:12px;padding:24px 28px;margin-bottom:40px;}
+  .toc h3{margin-top:0;color:var(--text);font-size:1rem;}
+  .toc ol{margin:10px 0 0 18px;}
+  .toc li{margin-bottom:4px;font-size:.88rem;}
+  .toc a{color:var(--accent);text-decoration:none;}
+  .toc a:hover{text-decoration:underline;}
+
+  @media(max-width:640px){.report-wrap{padding:30px 18px;}.cover h1{font-size:1.9rem;}.cover-meta{gap:20px;}}
+  @media print{.cover{page-break-after:always;}h2{page-break-before:always;}}
+</style>
+</head>
+<body>
+<div class="report-wrap">
+
+<!-- ══ COVER ═════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-badge">B.Tech Final Year Mini Project Report</div>
+  <h1>Document Classification<br>and Analytics System</h1>
+  <div class="cover-sub">An end-to-end Machine Learning system that automatically classifies documents using NLP and provides real-time analytics.</div>
+  <div class="cover-meta">
+    <span><strong>Domain:</strong> Machine Learning / NLP</span>
+    <span><strong>Stack:</strong> Python · Flask · scikit-learn · MySQL</span>
+    <span><strong>Acronym:</strong> DCAS</span>
+    <span><strong>Year:</strong> 2024–25</span>
+  </div>
+</div>
+
+<!-- ══ TABLE OF CONTENTS ═════════════════════════════════════ -->
+<div class="toc">
+  <h3>📋 Table of Contents</h3>
+  <ol>
+    <li><a href="#abstract">Abstract</a></li>
+    <li><a href="#problem">Problem Statement</a></li>
+    <li><a href="#objectives">Objectives</a></li>
+    <li><a href="#architecture">System Architecture</a></li>
+    <li><a href="#methodology">Methodology</a></li>
+    <li><a href="#modules">Module Descriptions</a></li>
+    <li><a href="#ml">Machine Learning Details</a></li>
+    <li><a href="#api">API Routes</a></li>
+    <li><a href="#database">Database Schema</a></li>
+    <li><a href="#uml">UML Diagrams</a></li>
+    <li><a href="#metrics">Evaluation Metrics</a></li>
+    <li><a href="#features">Standout Features</a></li>
+    <li><a href="#installation">Installation &amp; Deployment</a></li>
+    <li><a href="#future">Future Enhancements</a></li>
+    <li><a href="#conclusion">Conclusion</a></li>
+  </ol>
+</div>
+
+<!-- ══ 1. ABSTRACT ═══════════════════════════════════════════ -->
+<h2 id="abstract" data-n="1">Abstract</h2>
+<p>The <strong>Document Classification and Analytics System (DCAS)</strong> is a full-stack web application that automates the classification of uploaded documents—PDF, DOCX, and TXT—into predefined semantic categories using Machine Learning and Natural Language Processing (NLP). The system integrates a Flask backend with scikit-learn ML models trained on the 20 Newsgroups dataset, TF-IDF vectorization, and NLTK-based preprocessing. A responsive Bootstrap frontend presents real-time analytics dashboards powered by Chart.js. Key features include Explainable AI (XAI), OCR support for scanned PDFs, AI-generated summaries, role-based authentication, duplicate detection, and an admin panel.</p>
+
+<!-- ══ 2. PROBLEM STATEMENT ═══════════════════════════════════ -->
+<h2 id="problem" data-n="2">Problem Statement</h2>
+<p>Organizations across sectors—healthcare, legal, academia, government—receive thousands of unstructured documents daily. Manual categorization is:</p>
+<ul>
+  <li><strong>Time-consuming:</strong> A team member can review ~50 documents/hour; AI can process thousands per minute.</li>
+  <li><strong>Error-prone:</strong> Human fatigue leads to misclassification and inconsistent labeling.</li>
+  <li><strong>Not scalable:</strong> Linear human effort vs. exponential document growth.</li>
+  <li><strong>Insight-blind:</strong> No visibility into trends, keyword patterns, or category distributions.</li>
+</ul>
+<div class="box box-accent">
+  <strong>Core Problem:</strong> How can organizations automatically classify large volumes of heterogeneous documents with high accuracy, transparency, and meaningful analytics?
+</div>
+
+<!-- ══ 3. OBJECTIVES ══════════════════════════════════════════ -->
+<h2 id="objectives" data-n="3">Objectives</h2>
+<ol>
+  <li>Build an automated pipeline to extract, preprocess, and classify documents.</li>
+  <li>Compare three ML algorithms: Naive Bayes, Random Forest, Logistic Regression.</li>
+  <li>Apply TF-IDF vectorization with bi-gram support for robust feature extraction.</li>
+  <li>Provide Explainable AI (XAI) — show which keywords drove the classification.</li>
+  <li>Generate AI-powered extractive summaries for each document.</li>
+  <li>Support scanned PDFs via Tesseract OCR integration.</li>
+  <li>Detect duplicate documents using SHA-256 file hashing.</li>
+  <li>Deliver a real-time analytics dashboard with category, trend, and keyword charts.</li>
+  <li>Implement role-based access control (Admin vs User).</li>
+  <li>Make the system extensible for future deep learning or cloud integration.</li>
+</ol>
+
+<!-- ══ 4. SYSTEM ARCHITECTURE ════════════════════════════════ -->
+<h2 id="architecture" data-n="4">System Architecture</h2>
+
+<div class="arch-diagram">
+┌──────────────────────────────────────────────────────────────────┐
+│                        PRESENTATION LAYER                        │
+│    HTML5 · Bootstrap 5 · Chart.js · Vanilla JS · Dark Mode UI    │
+└─────────────────────────┬────────────────────────────────────────┘
+                          │  HTTP / REST API (JSON)
+┌─────────────────────────▼────────────────────────────────────────┐
+│                      APPLICATION LAYER (Flask)                    │
+│                                                                   │
+│  ┌──────────┐  ┌──────────┐  ┌───────────┐  ┌───────────────┐   │
+│  │  Auth    │  │ Document │  │ Analytics │  │     Admin     │   │
+│  │ Blueprint│  │Blueprint │  │ Blueprint │  │   Blueprint   │   │
+│  └──────────┘  └──────────┘  └───────────┘  └───────────────┘   │
+└──────┬──────────────┬───────────────────────────────────────────┘
+       │              │
+┌──────▼──────┐  ┌────▼──────────────────────────────────────────┐
+│  MySQL DB   │  │              ML ENGINE                         │
+│             │  │                                                 │
+│  users      │  │  preprocess.py  →  TF-IDF Vectorizer          │
+│  documents  │  │  classifier.py  →  NB / RF / LR Models        │
+│  model_     │  │  train_model.py →  Training + Evaluation       │
+│  metrics    │  │  Saved .pkl files in ml/models/                │
+│  activity_  │  │                                                 │
+│  logs       │  │  OCR: Tesseract    Summarizer: sumy            │
+└─────────────┘  └────────────────────────────────────────────────┘
+                          │
+┌─────────────────────────▼────────────────────────────────────────┐
+│                      FILE STORAGE LAYER                           │
+│              static/uploads/  (UUID-named files)                  │
+└──────────────────────────────────────────────────────────────────┘
+</div>
+
+<h3>Data Flow Summary</h3>
+<p>User uploads a file → Flask receives it → UUID-named copy saved to disk → SHA-256 hash computed (duplicate check) → Text extracted (PyMuPDF / python-docx / OCR) → NLTK preprocessing → TF-IDF transform → ML model predicts category + confidence → XAI top keywords extracted → Summary generated → All stored in MySQL → Returned to user.</p>
+
+<!-- ══ 5. METHODOLOGY ═════════════════════════════════════════ -->
+<h2 id="methodology" data-n="5">Methodology</h2>
+<div class="flow-steps">
+  <div class="flow-step">
+    <div class="flow-num">1</div>
+    <div class="flow-content">
+      <h4>Data Collection</h4>
+      <p>The 20 Newsgroups dataset (18,846 documents, 20 categories) is fetched via scikit-learn and mapped to 8 DCAS categories. Balanced sampling ensures equal class representation.</p>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="flow-num">2</div>
+    <div class="flow-content">
+      <h4>Text Extraction</h4>
+      <p>PyMuPDF extracts text from PDFs; python-docx handles DOCX; plain reading for TXT. Scanned PDFs fall back to Tesseract OCR via pytesseract.</p>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="flow-num">3</div>
+    <div class="flow-content">
+      <h4>NLP Preprocessing (NLTK)</h4>
+      <p>Pipeline: lowercase → URL/email removal → number stripping → punctuation removal → word_tokenize → stopword removal → WordNet lemmatization → short-token filter (len &gt; 2).</p>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="flow-num">4</div>
+    <div class="flow-content">
+      <h4>Feature Extraction (TF-IDF)</h4>
+      <p>TfidfVectorizer with max_features=10,000, ngram_range=(1,2), sublinear_tf=True. Bigrams capture context ("machine learning", "climate change").</p>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="flow-num">5</div>
+    <div class="flow-content">
+      <h4>Model Training &amp; Selection</h4>
+      <p>80/20 stratified train/test split. Three algorithms trained and compared. Best model (typically Logistic Regression) used as default. All models persisted as .pkl files.</p>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="flow-num">6</div>
+    <div class="flow-content">
+      <h4>Prediction &amp; XAI</h4>
+      <p>At inference: vectorize → predict → predict_proba for confidence. XAI: extract top-8 feature coefficients (LR/NB) or feature importances (RF) for the predicted class.</p>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="flow-num">7</div>
+    <div class="flow-content">
+      <h4>Analytics &amp; Visualization</h4>
+      <p>REST API endpoints serve aggregated stats (category distribution, upload trend, keyword frequency, model metrics) consumed by Chart.js on the frontend.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 6. MODULE DESCRIPTIONS ════════════════════════════════ -->
+<h2 id="modules" data-n="6">Module Descriptions</h2>
+
+<h3>Module 1: User Authentication</h3>
+<ul>
+  <li>Flask-Login session management with remember-me support.</li>
+  <li>bcrypt password hashing via Werkzeug's <code>generate_password_hash</code>.</li>
+  <li>Role-based access: <code>admin</code> vs <code>user</code> with <code>@admin_required</code> decorator.</li>
+  <li>Activity logging: every login, logout, and upload recorded with IP and timestamp.</li>
+</ul>
+
+<h3>Module 2: Document Upload</h3>
+<ul>
+  <li>File validation: extension whitelist (pdf/docx/txt), max 16 MB.</li>
+  <li>UUID-based stored filenames prevent collisions and enumeration attacks.</li>
+  <li>SHA-256 file hashing for instant duplicate detection (O(1) DB lookup).</li>
+  <li>Drag-and-drop JavaScript dropzone with visual feedback.</li>
+</ul>
+
+<h3>Module 3: Text Preprocessing</h3>
+<ul>
+  <li>Extraction: PyMuPDF → Tesseract OCR fallback for scanned PDFs.</li>
+  <li>NLTK pipeline: tokenize → lowercase → stopwords → lemmatize.</li>
+  <li>Keyword extraction: frequency-based top-10 keywords stored per document.</li>
+  <li>Summarization: LexRank extractive summarization via sumy library.</li>
+</ul>
+
+<h3>Module 4: ML Classification</h3>
+<ul>
+  <li>Three classifiers trained on 20 Newsgroups (mapped to 8 categories).</li>
+  <li>TF-IDF with bigrams and sublinear TF normalization.</li>
+  <li>Confidence score via <code>predict_proba</code>; visual confidence bar color-coded green/yellow/red.</li>
+  <li>XAI: top feature weights extracted per-class from model coefficients.</li>
+</ul>
+
+<h3>Module 5: Analytics Dashboard</h3>
+<ul>
+  <li>Category distribution (doughnut chart).</li>
+  <li>Upload trend over 30 days (line chart with filled area).</li>
+  <li>Algorithm accuracy comparison — Accuracy, Precision, Recall, F1 (grouped bar).</li>
+  <li>Top-10 keyword frequency (horizontal bar chart).</li>
+  <li>Summary stats: total docs, average confidence, top category, duplicates.</li>
+</ul>
+
+<h3>Module 6: Search &amp; Filter</h3>
+<ul>
+  <li>Full-text ILIKE search across filename, extracted text, and keywords.</li>
+  <li>Category dropdown filter.</li>
+  <li>Server-side pagination (10 docs/page, configurable).</li>
+</ul>
+
+<h3>Module 7: Admin Panel</h3>
+<ul>
+  <li>User list with activate/deactivate toggle.</li>
+  <li>All-documents table with per-document delete.</li>
+  <li>Live stats card (fetched via <code>/admin/api/stats</code>).</li>
+  <li>Activity log of last 20 actions system-wide.</li>
+</ul>
+
+<!-- ══ 7. MACHINE LEARNING ════════════════════════════════════ -->
+<h2 id="ml" data-n="7">Machine Learning Details</h2>
+
+<h3>Algorithm Comparison</h3>
+<table>
+  <tr><th>Algorithm</th><th>Type</th><th>Strengths</th><th>Weaknesses</th><th>Typical Acc.</th></tr>
+  <tr>
+    <td>Multinomial Naive Bayes</td><td>Probabilistic</td>
+    <td>Very fast, works well with sparse TF-IDF, low memory</td>
+    <td>Assumes feature independence, struggles with negation</td>
+    <td>~82%</td>
+  </tr>
+  <tr>
+    <td>Random Forest</td><td>Ensemble</td>
+    <td>Handles noisy data, robust to overfitting, interpretable</td>
+    <td>Slower training, higher memory usage</td>
+    <td>~88%</td>
+  </tr>
+  <tr class="best">
+    <td>Logistic Regression ✓</td><td>Linear</td>
+    <td>Best accuracy on text, probabilistic output, fast inference</td>
+    <td>Linear decision boundary, needs scaled features</td>
+    <td>~91%</td>
+  </tr>
+</table>
+
+<h3>TF-IDF Configuration</h3>
+<pre><code>TfidfVectorizer(
+    max_features = 10000,   # Top 10k terms by TF-IDF score
+    ngram_range  = (1, 2),  # Unigrams + bigrams
+    sublinear_tf = True,    # Replace TF with 1 + log(TF)
+    min_df       = 2        # Ignore terms appearing in <2 docs
+)</code></pre>
+
+<h3>Explainable AI (XAI)</h3>
+<p>For Logistic Regression, the coefficient vector <code>coef_[class_idx]</code> gives the weight of each TF-IDF feature for the predicted class. The top-8 features with positive weights are returned as "key features" and displayed to the user, making the classification transparent and auditable.</p>
+
+<h3>Training Pipeline</h3>
+<pre><code>1. python dataset/generate_dataset.py    # Creates ~960-row CSV
+2. Load CSV → drop nulls → apply preprocess_text()
+3. train_test_split(test_size=0.2, stratify=y, random_state=42)
+4. TfidfVectorizer.fit_transform(X_train) → X_train_vec
+5. For each model: model.fit(X_train_vec, y_train)
+6. Evaluate: accuracy, precision, recall, F1, confusion_matrix
+7. Save: pickle.dump(model, open('ml/models/xx_model.pkl','wb'))
+8. Save vectorizer: pickle.dump(vectorizer, open('tfidf_vectorizer.pkl','wb'))</code></pre>
+
+<!-- ══ 8. API ROUTES ═══════════════════════════════════════════ -->
+<h2 id="api" data-n="8">API Routes Reference</h2>
+<table>
+  <tr><th>Method</th><th>Route</th><th>Auth</th><th>Description</th></tr>
+  <tr><td>GET/POST</td><td>/auth/login</td><td>Public</td><td>User login</td></tr>
+  <tr><td>GET/POST</td><td>/auth/register</td><td>Public</td><td>User registration</td></tr>
+  <tr><td>GET</td><td>/auth/logout</td><td>User</td><td>Logout current session</td></tr>
+  <tr><td>GET</td><td>/documents/dashboard</td><td>User</td><td>Main dashboard page</td></tr>
+  <tr><td>GET/POST</td><td>/documents/upload</td><td>User</td><td>Upload &amp; classify a document</td></tr>
+  <tr><td>GET</td><td>/documents/list</td><td>User</td><td>List/search/filter documents</td></tr>
+  <tr><td>GET</td><td>/documents/view/&lt;id&gt;</td><td>User</td><td>View document details + XAI</td></tr>
+  <tr><td>POST</td><td>/documents/delete/&lt;id&gt;</td><td>User</td><td>Delete document</td></tr>
+  <tr><td>GET</td><td>/documents/download/&lt;id&gt;</td><td>User</td><td>Download original file</td></tr>
+  <tr><td>GET</td><td>/analytics/</td><td>User</td><td>Analytics dashboard page</td></tr>
+  <tr><td>GET</td><td>/analytics/api/category-distribution</td><td>User</td><td>JSON: category counts</td></tr>
+  <tr><td>GET</td><td>/analytics/api/upload-trend</td><td>User</td><td>JSON: 30-day upload counts</td></tr>
+  <tr><td>GET</td><td>/analytics/api/model-metrics</td><td>User</td><td>JSON: ML accuracy metrics</td></tr>
+  <tr><td>GET</td><td>/analytics/api/top-keywords</td><td>User</td><td>JSON: top 20 keywords</td></tr>
+  <tr><td>GET</td><td>/analytics/api/summary</td><td>User</td><td>JSON: stat card data</td></tr>
+  <tr><td>GET</td><td>/admin/</td><td>Admin</td><td>Admin panel overview</td></tr>
+  <tr><td>GET</td><td>/admin/users</td><td>Admin</td><td>All users list</td></tr>
+  <tr><td>POST</td><td>/admin/users/&lt;id&gt;/toggle</td><td>Admin</td><td>Activate/deactivate user</td></tr>
+  <tr><td>GET</td><td>/admin/documents</td><td>Admin</td><td>All documents (paginated)</td></tr>
+  <tr><td>POST</td><td>/admin/documents/&lt;id&gt;/delete</td><td>Admin</td><td>Admin delete document</td></tr>
+  <tr><td>GET</td><td>/admin/api/stats</td><td>Admin</td><td>JSON: admin summary stats</td></tr>
+</table>
+
+<!-- ══ 9. DATABASE SCHEMA ═════════════════════════════════════ -->
+<h2 id="database" data-n="9">Database Schema</h2>
+
+<h3>Entity Relationship Diagram (Textual)</h3>
+<div class="arch-diagram">
+users (1) ──────────────── (N) documents
+  id PK                          id PK
+  username UNIQUE                user_id FK → users.id
+  email UNIQUE                   filename
+  password_hash                  stored_filename UNIQUE
+  role ENUM(admin,user)          file_type ENUM(pdf,docx,txt)
+  is_active BOOL                 file_size_kb FLOAT
+  created_at DATETIME            file_hash VARCHAR(64)
+  last_login DATETIME            extracted_text LONGTEXT
+                                 predicted_category VARCHAR(80)
+users (1) ──── (N) activity_logs  confidence_score FLOAT
+  id PK          id PK           algorithm_used VARCHAR(50)
+                 user_id FK      summary TEXT
+                 action          keywords TEXT
+                 details         is_duplicate BOOL
+                 ip_address      upload_date DATETIME
+                 log_time
+                                model_metrics (standalone)
+                                  id PK
+                                  algorithm
+                                  accuracy, precision_s
+                                  recall_s, f1_score
+                                  trained_at
+</div>
+
+<!-- ══ 10. UML DIAGRAMS ═══════════════════════════════════════ -->
+<h2 id="uml" data-n="10">UML Diagrams</h2>
+
+<h3>Use Case Diagram</h3>
+<div class="uml-box">
+  <div class="uml-title">System Actors &amp; Use Cases</div>
+  <pre style="border:none;background:transparent;padding:0;font-size:.8rem;">
+  ┌─────────────────────────────────────────────────────┐
+  │                    DCAS System                       │
+  │                                                      │
+  │  ┌─────────────────┐    ┌───────────────────────┐   │
+  │  │   «User»        │    │   «Admin»             │   │
+  │  │                 │    │                       │   │
+  │  │ ○ Register/Login│    │ ○ All above           │   │
+  │  │ ○ Upload Doc    │    │ ○ Manage Users        │   │
+  │  │ ○ View Result   │    │ ○ Delete Any Doc      │   │
+  │  │ ○ Search Docs   │    │ ○ View Activity Logs  │   │
+  │  │ ○ View Analytics│    │ ○ Admin Dashboard     │   │
+  │  │ ○ Download Doc  │    └───────────────────────┘   │
+  │  │ ○ Delete Own Doc│                                 │
+  │  └─────────────────┘                                 │
+  └─────────────────────────────────────────────────────┘</pre>
+</div>
+
+<h3>Sequence Diagram — Document Upload &amp; Classification</h3>
+<div class="uml-box">
+  <div class="uml-title">Document Upload Flow</div>
+  <pre style="border:none;background:transparent;padding:0;font-size:.78rem;">
+  User      Browser    Flask      preprocess.py   classifier.py   MySQL
+   │          │           │              │               │           │
+   │──POST──►│           │              │               │           │
+   │  /upload│──request─►│              │               │           │
+   │          │  save_file│──extract()─►│               │           │
+   │          │           │◄──raw_text──│               │           │
+   │          │           │──preprocess()──────────────►│           │
+   │          │           │◄──clean_text────────────────│           │
+   │          │           │──predict()──────────────────►│          │
+   │          │           │◄──(category, conf, keywords)─│          │
+   │          │           │──generate_summary()──────────►│         │
+   │          │           │◄──summary────────────────────│          │
+   │          │           │──db.session.add(doc)──────────────────►│
+   │          │           │◄──commit OK────────────────────────────│
+   │          │◄──redirect│                                         │
+   │◄──view──│           │</pre>
+</div>
+
+<h3>Class Diagram (Key Classes)</h3>
+<div class="uml-box">
+  <div class="uml-title">Core Classes</div>
+  <pre style="border:none;background:transparent;padding:0;font-size:.78rem;">
+  ┌───────────────────┐    ┌────────────────────────────┐
+  │      User         │    │         Document           │
+  ├───────────────────┤    ├────────────────────────────┤
+  │ + id: int         │    │ + id: int                  │
+  │ + username: str   │    │ + user_id: int (FK)        │
+  │ + email: str      │    │ + filename: str            │
+  │ + password_hash   │    │ + file_type: str           │
+  │ + role: enum      │    │ + predicted_category: str  │
+  │ + is_active: bool │1──N│ + confidence_score: float  │
+  ├───────────────────┤    │ + algorithm_used: str      │
+  │ + is_admin(): bool│    │ + keywords: str            │
+  └───────────────────┘    │ + is_duplicate: bool       │
+                           ├────────────────────────────┤
+  ┌───────────────────┐    │ + keywords_list(): list    │
+  │   ModelMetric     │    └────────────────────────────┘
+  ├───────────────────┤
+  │ + algorithm: str  │    ┌────────────────────────────┐
+  │ + accuracy: float │    │      ActivityLog           │
+  │ + precision: float│    ├────────────────────────────┤
+  │ + recall: float   │    │ + user_id: int (FK)        │
+  │ + f1_score: float │    │ + action: str              │
+  └───────────────────┘    │ + ip_address: str          │
+                           │ + log_time: datetime       │
+                           └────────────────────────────┘</pre>
+</div>
+
+<!-- ══ 11. EVALUATION METRICS ════════════════════════════════ -->
+<h2 id="metrics" data-n="11">Evaluation Metrics &amp; Expected Results</h2>
+
+<table>
+  <tr><th>Algorithm</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1-Score</th></tr>
+  <tr><td>Naive Bayes</td><td>82%</td><td>81%</td><td>82%</td><td>81%</td></tr>
+  <tr><td>Random Forest</td><td>88%</td><td>87%</td><td>88%</td><td>87%</td></tr>
+  <tr class="best"><td>Logistic Regression ★</td><td>91%</td><td>90%</td><td>91%</td><td>90%</td></tr>
+</table>
+
+<div class="box box-info">
+  <strong>Note:</strong> Actual metrics depend on the dataset, preprocessing quality, and hyperparameter tuning. Results above are typical for the 20 Newsgroups dataset with TF-IDF + bigrams. Run <code>python ml/train_model.py</code> to generate actual metrics for your data.
+</div>
+
+<h3>Metric Definitions</h3>
+<ul>
+  <li><strong>Accuracy</strong> = Correct predictions / Total predictions</li>
+  <li><strong>Precision</strong> = TP / (TP + FP) — Of predicted positives, how many are real?</li>
+  <li><strong>Recall</strong> = TP / (TP + FN) — Of all actual positives, how many did we find?</li>
+  <li><strong>F1-Score</strong> = 2 × (Precision × Recall) / (Precision + Recall)</li>
+</ul>
+
+<!-- ══ 12. STANDOUT FEATURES ══════════════════════════════════ -->
+<h2 id="features" data-n="12">Standout Features</h2>
+<table>
+  <tr><th>Feature</th><th>Implementation</th><th>Value</th></tr>
+  <tr><td>🤖 AI Summarizer</td><td>sumy LexRank extractive summarization</td><td>Instant document TLDR</td></tr>
+  <tr><td>🔍 Explainable AI</td><td>LR coefficients / NB log-prob / RF importances</td><td>Builds user trust</td></tr>
+  <tr><td>📷 OCR Support</td><td>Tesseract via pytesseract on PyMuPDF raster</td><td>Works on scanned PDFs</td></tr>
+  <tr><td>🌙 Dark Mode</td><td>CSS variables + localStorage theme persistence</td><td>Reduces eye strain</td></tr>
+  <tr><td>📊 Real-time Charts</td><td>Chart.js consuming Flask REST APIs</td><td>Live visual insights</td></tr>
+  <tr><td>🔁 Duplicate Detection</td><td>SHA-256 file hash stored in DB</td><td>Prevents redundancy</td></tr>
+  <tr><td>🎭 Role-based Auth</td><td>Flask-Login + admin decorator</td><td>Security &amp; governance</td></tr>
+  <tr><td>🌍 Multi-language Ready</td><td>NLTK stopwords extensible, Unicode UTF-8</td><td>Global scalability</td></tr>
+</table>
+
+<!-- ══ 13. INSTALLATION ═══════════════════════════════════════ -->
+<h2 id="installation" data-n="13">Installation &amp; Deployment</h2>
+
+<h3>Local Development</h3>
+<pre><code># 1. Create virtual environment
+python -m venv venv
+source venv/bin/activate       # Windows: venv\Scripts\activate
+
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Download NLTK data
+python -c "import nltk; [nltk.download(p) for p in ['stopwords','wordnet','punkt','averaged_perceptron_tagger']]"
+
+# 4. Setup MySQL
+mysql -u root -p &lt; schema.sql
+
+# 5. Configure DB in config.py (set DB_PASSWORD)
+
+# 6. Train ML models
+python ml/train_model.py
+
+# 7. Start server
+python run.py
+# → http://localhost:5000
+# → Admin: admin@dcas.com / Admin@123</code></pre>
+
+<h3>Production (Gunicorn + Nginx)</h3>
+<pre><code>pip install gunicorn
+gunicorn -w 4 -b 127.0.0.1:8000 run:app
+
+# Nginx config (reverse proxy)
+server {
+    listen 80;
+    server_name yourdomain.com;
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+    location /static/ {
+        alias /path/to/dcas/static/;
+    }
+}</code></pre>
+
+<h3>Environment Variables (Production)</h3>
+<pre><code>export SECRET_KEY="your-very-long-random-secret-key"
+export DB_USER="dcas_user"
+export DB_PASSWORD="secure_password"
+export DB_HOST="localhost"
+export DB_NAME="dcas_db"</code></pre>
+
+<!-- ══ 14. FUTURE ENHANCEMENTS ════════════════════════════════ -->
+<h2 id="future" data-n="14">Future Enhancements</h2>
+<ol>
+  <li><strong>BERT/Transformer Models</strong> — Replace TF-IDF + LR with fine-tuned BERT for 95%+ accuracy.</li>
+  <li><strong>Voice-based Search</strong> — Web Speech API to search documents by voice command.</li>
+  <li><strong>Real-time Classification</strong> — WebSocket-based live classification as user types/pastes text.</li>
+  <li><strong>Cloud Storage (AWS S3)</strong> — Replace local file storage with S3 buckets for scalability.</li>
+  <li><strong>Docker &amp; Kubernetes</strong> — Containerize for easy horizontal scaling in production.</li>
+  <li><strong>Email Auto-classification</strong> — IMAP/Gmail API integration to classify incoming emails.</li>
+  <li><strong>Batch ZIP Processing</strong> — Upload and classify a ZIP archive of documents at once.</li>
+  <li><strong>Multi-language NLP</strong> — langdetect + multilingual NLTK/spaCy for non-English documents.</li>
+  <li><strong>Annotation Tool</strong> — Manual correction of predictions to build a feedback loop for retraining.</li>
+  <li><strong>Public Classification API</strong> — Expose the ML engine as a REST API with API key authentication.</li>
+</ol>
+
+<!-- ══ 15. CONCLUSION ════════════════════════════════════════ -->
+<h2 id="conclusion" data-n="15">Conclusion</h2>
+<p>The <strong>Document Classification and Analytics System (DCAS)</strong> successfully demonstrates the practical application of Machine Learning, NLP, and modern web development to solve the real-world problem of automated document management.</p>
+<p>By combining TF-IDF feature extraction with three distinct classifiers—Naive Bayes, Random Forest, and Logistic Regression—and presenting comparative analytics, the system not only classifies documents accurately but also educates users on algorithmic trade-offs. The Explainable AI panel ensures transparency, making DCAS suitable for regulated environments like healthcare or legal.</p>
+<p>The modular Flask architecture, REST API design, and clean separation of ML pipeline from web layer make the codebase maintainable and extensible. With features like OCR support, AI summaries, duplicate detection, and a real-time analytics dashboard, DCAS goes well beyond a basic classifier to deliver a production-ready document intelligence platform.</p>
+<p>This project serves as a strong foundation for future enhancements toward deep learning integration, cloud deployment, and enterprise-scale document management.</p>
+
+<div class="box box-success" style="margin-top:40px;">
+  <strong>Project Status: Complete ✓</strong><br>
+  All 7 modules implemented · Full-stack codebase · ML training pipeline · REST API · Analytics dashboard · Admin panel · Dark mode · XAI · OCR · Duplicate detection
+</div>
+
+<hr style="margin:40px 0;border:none;border-top:1px solid var(--border);">
+<div style="text-align:center;color:var(--muted);font-size:.82rem;padding-bottom:20px;">
+  DCAS — Document Classification and Analytics System · B.Tech Final Year Mini Project · 2024–25
+</div>
+
+</div>
+</body>
+</html>
