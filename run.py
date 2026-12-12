@@ -33,7 +33,6 @@ if __name__ == '__main__':
 
     print('\n' + '=' * 50)
     print('  DCAS — Document Classification & Analytics')
-    print('  Default login: admin@dcas.com / Admin@123')
     print('  Local browser: http://127.0.0.1:%d' % port)
     for ip in _get_local_ipv4_addresses():
         if ip != '127.0.0.1':
