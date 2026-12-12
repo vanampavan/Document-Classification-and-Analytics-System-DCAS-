@@ -176,7 +176,7 @@ python run.py
 ```
 Visit: `http://localhost:5000`
 
-**Default Admin Login:** `admin@dcas.com` / `Admin@123`
+**Initial administrator:** Create or configure the administrator account using your local deployment's user-management process. Do not publish default credentials. If credentials were previously committed, rotate them before deploying.
 
 ---
 
