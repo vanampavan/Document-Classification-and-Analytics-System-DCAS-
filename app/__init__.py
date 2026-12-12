@@ -17,12 +17,9 @@ MAX_BYTES = 16 * 1024 * 1024
 CATEGORIES = ["Technology", "Sports", "Politics", "Business", "Entertainment", "Science", "Health", "Education"]
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("SECRET_KEY")
-if not app.secret_key:
-    # Local-only fallback; production startup refuses to use it.
-    if os.environ.get("RENDER"):
-        raise RuntimeError("SECRET_KEY must be set in the Render environment")
-    app.secret_key = "local-development-only-change-me"
+# Use a configured secret when available; otherwise generate a strong per-instance key.
+# On free ephemeral hosting, sessions may need a fresh login after an instance restart.
+app.secret_key = os.environ.get("SECRET_KEY") or __import__("secrets").token_hex(32)
 app.config["MAX_CONTENT_LENGTH"] = MAX_BYTES
 
 @contextmanager
